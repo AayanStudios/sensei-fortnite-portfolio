@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sensei — Creative Warrior and Fortnite Ranked Player.">
+  <title>Sensei | Fortnite Career</title>
+  <style>
+    :root { --ink:#07101d; --panel:rgba(13,27,49,.78); --line:rgba(127,226,255,.22); --cyan:#66ebff; --violet:#9470ff; --lime:#c7ff62; --muted:#b4c4dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:#f6fbff; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--ink); overflow-x:hidden; }
+    body::before { content:""; position:fixed; inset:0; z-index:-2; background:radial-gradient(circle at 15% 15%,#1a3e67 0,transparent 28%),radial-gradient(circle at 82% 8%,#3b2074 0,transparent 30%),linear-gradient(150deg,#07101d 5%,#0d1930 55%,#050a12); }
+    body::after { content:""; position:fixed; inset:0; z-index:-1; opacity:.28; background-image:linear-gradient(rgba(101,235,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(101,235,255,.11) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(#000,transparent 78%); }
+    .wrap { max-width:1120px; margin:auto; padding:0 28px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; font-size:.86rem; letter-spacing:.12em; text-transform:uppercase; }
+    .brand { color:var(--cyan); font-weight:900; font-size:1.15rem; text-shadow:0 0 18px rgba(102,235,255,.7); }
+    .status { display:flex; align-items:center; gap:8px; color:var(--muted); }
+    .dot { width:8px; height:8px; background:var(--lime); border-radius:50%; box-shadow:0 0 14px var(--lime); }
+    .hero { min-height:670px; display:grid; grid-template-columns:1.25fr .75fr; align-items:center; gap:45px; padding:55px 0 90px; }
+    .eyebrow { color:var(--lime); text-transform:uppercase; font-size:.78rem; letter-spacing:.2em; font-weight:800; }
+    h1 { margin:15px 0 20px; max-width:720px; font-size:clamp(3.6rem,9vw,7.6rem); line-height:.83; letter-spacing:-.085em; text-transform:uppercase; }
+    h1 span { color:var(--cyan); text-shadow:0 0 35px rgba(102,235,255,.38); }
+    .lead { max-width:550px; color:var(--muted); font-size:1.1rem; line-height:1.7; }
+    .buttons { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .button { border:1px solid var(--cyan); padding:13px 19px; color:var(--ink); background:var(--cyan); text-decoration:none; text-transform:uppercase; letter-spacing:.1em; font-weight:900; font-size:.78rem; transition:.2s ease; }
+    .button.alt { color:#e6f8ff; background:transparent; border-color:var(--line); }
+    .button:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(102,235,255,.22); }
+    .player-card { position:relative; min-height:385px; padding:30px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:linear-gradient(145deg,rgba(34,78,123,.76),rgba(21,13,57,.86)); border:1px solid var(--line); box-shadow:20px 25px 0 rgba(102,235,255,.06); }
+    .player-card::before { content:"S"; position:absolute; top:-50px; right:-12px; color:rgba(102,235,255,.16); font-size:30rem; line-height:.8; font-weight:900; font-style:italic; }
+    .player-card::after { content:"CREATIVE / RANKED"; position:absolute; top:20px; left:24px; color:var(--cyan); font-size:.7rem; letter-spacing:.17em; font-weight:900; }
+    .card-label { position:relative; color:var(--lime); text-transform:uppercase; letter-spacing:.17em; font-size:.72rem; font-weight:800; }
+    .player-card strong { position:relative; margin-top:5px; font-size:3.2rem; letter-spacing:-.07em; text-transform:uppercase; }
+    .player-card p { position:relative; max-width:280px; color:var(--muted); margin:9px 0 0; line-height:1.5; }
+    section { padding:82px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; gap:24px; align-items:end; margin-bottom:38px; }
+    h2 { margin:8px 0 0; font-size:clamp(2.2rem,5vw,4rem); letter-spacing:-.065em; text-transform:uppercase; }
+    .section-note { max-width:330px; color:var(--muted); line-height:1.55; }
+    .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .era { min-height:230px; padding:24px; background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--violet); }
+    .era.active { border-top-color:var(--lime); background:linear-gradient(135deg,rgba(31,77,89,.7),var(--panel)); }
+    .era-num { color:var(--cyan); font-size:.75rem; font-weight:900; letter-spacing:.16em; }
+    .era h3 { margin:34px 0 11px; font-size:1.55rem; letter-spacing:-.04em; }
+    .era p { margin:0; color:var(--muted); line-height:1.55; }
+    .skills { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .skill { min-height:180px; padding:28px; background:linear-gradient(135deg,rgba(17,40,70,.75),rgba(12,20,36,.75)); border:1px solid var(--line); }
+    .skill .icon { color:var(--lime); font-size:1.55rem; }
+    .skill h3 { margin:15px 0 7px; font-size:1.5rem; }
+    .skill p { color:var(--muted); margin:0; line-height:1.55; }
+    .callout { text-align:center; padding:90px 30px; background:radial-gradient(circle,rgba(73,51,142,.58),rgba(8,17,31,.25) 67%); }
+    .callout h2 { max-width:720px; margin:12px auto 20px; }
+    footer { padding:28px 0 46px; color:#8296b3; font-size:.82rem; text-transform:uppercase; letter-spacing:.11em; }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; min-height:auto; padding-top:55px; } .player-card { min-height:280px; } .timeline { grid-template-columns:1fr; } .skills { grid-template-columns:1fr; } .section-head { display:block; } .section-note { margin-top:16px; } h1 { font-size:4.2rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav><div class="brand">SENSEI / FN</div><div class="status"><span class="dot"></span> Still Dropping In</div></nav>
+    <section class="hero" style="border-top:0">
+      <div>
+        <div class="eyebrow">Fortnite Career History</div>
+        <h1>Built to <span>create.</span><br>Ready to rank.</h1>
+        <p class="lead">I’m Sensei — a Fortnite Creative Warrior and ranked player. From the memorable battles of Chapter 4 Season 3 through Chapter 5, I’ve kept evolving my game. Chapter 6 is the next reset, and I’m still grinding.</p>
+        <div class="buttons"><a class="button" href="#career">View Career</a><a class="button alt" href="#playstyle">Playstyle</a></div>
+      </div>
+      <aside class="player-card"><div class="card-label">Player profile</div><strong>Sensei</strong><p>Creative Warrior<br>Fortnite Ranked Player<br>Chapter 6 Active</p></aside>
+    </section>
+    <section id="career">
+      <div class="section-head"><div><div class="eyebrow">Timeline</div><h2>The Career Run</h2></div><p class="section-note">A record of the chapters that shaped my play — and the journey still unfolding.</p></div>
+      <div class="timeline">
+        <article class="era"><div class="era-num">01 / THE FOUNDATION</div><h3>Chapter 4<br>Season 3</h3><p>The season where the grind began in earnest — learning, fighting, building confidence.</p></article>
+        <article class="era"><div class="era-num">02 / THE EVOLUTION</div><h3>Chapter 5</h3><p>More matches, more adaptation, and a stronger feel for every zone and fight.</p></article>
+        <article class="era active"><div class="era-num">03 / NOW ACTIVE</div><h3>Chapter 6</h3><p>A fresh restart and an ongoing climb. Still playing. Still improving. Still creating.</p></article>
+      </div>
+    </section>
+    <section id="playstyle">
+      <div class="section-head"><div><div class="eyebrow">Loadout</div><h2>How I Play</h2></div></div>
+      <div class="skills"><article class="skill"><div class="icon">✦</div><h3>Creative Warrior</h3><p>Always building ideas, testing limits, and making every session more inventive.</p></article><article class="skill"><div class="icon">⌁</div><h3>Ranked Focus</h3><p>Playing with purpose: adapt fast, learn from every match, and keep climbing.</p></article></div>
+    </section>
+    <section class="callout"><div class="eyebrow">Chapter 6 / Ongoing</div><h2>The next highlight is always one match away.</h2><a class="button" href="#career">Track the journey</a></section>
+    <footer>© 2026 Sensei · Fortnite Career Portfolio</footer>
+  </main>
+</body>
+</html>
